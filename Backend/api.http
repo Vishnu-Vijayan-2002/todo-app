@@ -1,0 +1,53 @@
+### Todo API REST Client Tests
+# Use the "REST Client" extension in VSCode to run these tests.
+
+@baseUrl = http://localhost:5000/api
+
+### 1. Get all Todos
+GET {{baseUrl}}/todos
+Accept: application/json
+
+###
+
+### 2. Create a new Todo
+# @name createTodo
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+    "title": "Buy groceries",
+    "description": "Milk, Bread, Eggs, and Coffee",
+    "dueDate": "2026-12-31T00:00:00.000Z",
+    "priority": "High"
+}
+
+###
+
+### 3. Get a specific Todo (Replace ID with the one generated above if needed)
+@todoId = {{createTodo.response.body.id}}
+GET {{baseUrl}}/todos/{{todoId}}
+Accept: application/json
+
+###
+
+### 4. Update the Todo (Mark as completed)
+PUT {{baseUrl}}/todos/{{todoId}}
+Content-Type: application/json
+
+{
+    "title": "Buy groceries (Updated)",
+    "description": "Milk, Bread, Eggs, Coffee, and Tea",
+    "dueDate": "2026-12-31T00:00:00.000Z",
+    "priority": "High",
+    "completed": true
+}
+
+###
+
+### 5. Delete the Todo
+DELETE {{baseUrl}}/todos/{{todoId}}
+
+###
+
+### 6. Verify deletion
+GET {{baseUrl}}/todos/{{todoId}}
